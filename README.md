@@ -26,7 +26,7 @@ Contains the classification experiments and evaluation pipelines (ROC curves, AU
 
 ---
 
-## Test / CV Performance Summary (AUC)
+## Performance Summary (AUC)
 
 | Feature Set | Logistic Regression (Train / CV) | Linear SVC (Train / CV) | Random Forest (Train / CV) |
 | :--- | :---: | :---: | :---: |
@@ -59,4 +59,4 @@ Department of Electrical, Computer and Biomedical Engineering
 ## License
 
 This project is distributed under the license specified in the `LICENSE` file.
-```[cite: 1, 2, 10, 11, 12, 19, 20, 24, 25, 30, 32, 34, 38, 75]
+
