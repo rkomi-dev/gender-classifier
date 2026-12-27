@@ -21,8 +21,8 @@ Contains the classification experiments and evaluation pipelines (ROC curves, AU
 
 ## Final Classifier and Methodology Notes
 
-- **Selected final model:** Tuned **Random Forest** on all 6 features (`MinLeafSize = 15`, CV AUC = `0.970`), closely followed by tuned **Ridge Logistic Regression** (λ = 0.06, CV AUC = `0.966`) and tuned **Linear SVC** (C = 0.056, CV AUC = `0.966`).
-- **Leakage control:** Feature standardization is fitted inside each training fold when evaluating CV scores; hyperparameter selection is performed on the shared 5-Fold Stratified CV partition without nested CV (noting potential mild selection optimism).
+- **Selected final model:** **Ridge Logistic Regression** (λ = 0.06, CV AUC = `0.971`); gives interpretability and estimates probabilities.
+- **Leakage control:** Standardization is fitted on training folds only. Performance of the tuned models is estimated with nested CV: hyperparameters are selected on inner folds, without using the outer validation observations.
 
 ---
 
@@ -30,16 +30,16 @@ Contains the classification experiments and evaluation pipelines (ROC curves, AU
 
 | Feature Set | Logistic Regression (Train / CV) | Linear SVC (Train / CV) | Random Forest (Train / CV) |
 | :--- | :---: | :---: | :---: |
-| Weight (kg) | 0.946 / 0.936 | 0.946 / 0.938 | 0.974 / 0.905 |
-| Height (cm) | 0.938 / 0.924 | 0.938 / 0.928 | 0.961 / 0.897 |
-| Analysis 1A | 0.567 / 0.544 | 0.402 / 0.527 | 0.748 / 0.622 |
-| Analysis 2B | 0.531 / 0.504 | 0.644 / 0.493 | 0.765 / 0.625 |
-| Geometry Algebra | 0.676 / 0.665 | 0.562 / 0.505 | 0.742 / 0.585 |
-| Physics 1A | 0.570 / 0.531 | 0.527 / 0.497 | 0.669 / 0.422 |
-| Height + Weight | 0.973 / 0.953 | 0.971 / 0.962 | 0.987 / 0.963 |
-| 4 Exam Marks | 0.711 / 0.658 | 0.715 / 0.609 | 0.950 / 0.622 |
-| All 6 Features (no tune) | 0.978 / 0.931 | 0.973 / 0.940 | 0.993 / 0.959 |
-| **All 6 Features (tuned)** | 0.977 / **0.966** | 0.975 / **0.966** | 0.985 / **0.970** |
+| Weight (kg) | 0.946 / 0.936 | 0.946 / 0.938 | 0.973 / 0.907 |
+| Height (cm) | 0.938 / 0.924 | 0.938 / 0.928 | 0.961 / 0.876 |
+| Analysis 1A | 0.567 / 0.544 | 0.562 / 0.505 | 0.739 / 0.578 |
+| Analysis 2B | 0.531 / 0.504 | 0.402 / 0.527 | 0.749 / 0.619 |
+| Geometry Algebra | 0.676 / 0.665 | 0.644 / 0.493 | 0.765 / 0.625 |
+| Physics 1A | 0.570 / 0.531 | 0.527 / 0.497 | 0.670 / 0.436 |
+| Height + Weight | 0.973 / 0.953 | 0.971 / 0.962 | 0.988 / 0.964 |
+| 4 Exam Marks | 0.711 / 0.658 | 0.715 / 0.609 | 0.951 / 0.628 |
+| All 6 Features (no tune) | 0.978 / 0.931 | 0.973 / 0.940 | 0.995 / 0.959 |
+| **All 6 Features (tuned)** | 0.977 / **0.971** | 0.975 / 0.970 | 0.982 / 0.952 |
 
 ## Requirements
 
