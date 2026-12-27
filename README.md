@@ -28,7 +28,7 @@ Contains the classification experiments and evaluation pipelines (ROC curves, AU
 
 ## Performance Summary (AUC)
 
-| Feature Set | Logistic Regression (Train / CV) | Linear SVC (Train / CV) | Random Forest (Train / CV) |
+| Feature Set | Logistic Regression<br>Train / CV | Linear SVC<br>Train / CV | Random Forest<br>Train / CV |
 | :--- | :---: | :---: | :---: |
 | Weight (kg) | 0.946 / 0.936 | 0.946 / 0.938 | 0.973 / 0.907 |
 | Height (cm) | 0.938 / 0.924 | 0.938 / 0.928 | 0.961 / 0.876 |
