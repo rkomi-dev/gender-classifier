@@ -11,7 +11,9 @@ set(groot, "defaultAxesFontSize", baseFontSize);
 set(groot, "defaultTextFontSize", baseFontSize);
 
 data = readtable("slt_student_classification.xlsx");
-load("cv_partition.mat", "cvp", "K", "y");
+y = strcmp(string(data.Sex), "M");
+K = 5;
+cvp = cvpartition(y, "KFold", K, "Stratify", true);
 
 pairFeatures = ["Height_cm", "Weight_kg"];
 X2 = data{:, pairFeatures};
@@ -209,9 +211,10 @@ hold(ax, "off");
 
 nTreesRF = 100;
 
+rng(42);
 mdlRF2 = TreeBagger(nTreesRF, X2, y, ...
     "Method", "classification", ...
-    "NumPredictorsToSample", "all", ...
+    "NumPredictorsToSample", 1, ...
     "MinLeafSize", 5);
 [~, postTrainRF] = predict(mdlRF2, X2);
 posIdxFull = find(strcmp(mdlRF2.ClassNames, "1"));
@@ -224,9 +227,10 @@ for k = 1:K
     trIdx = training(cvp, k);
     teIdx = test(cvp, k);
 
+    rng(42);
     mdlFoldRF = TreeBagger(nTreesRF, X2(trIdx, :), y(trIdx), ...
         "Method", "classification", ...
-        "NumPredictorsToSample", "all", ...
+        "NumPredictorsToSample", 1, ...
         "MinLeafSize", 5);
     [~, postFold] = predict(mdlFoldRF, X2(teIdx, :));
     posIdxFold = find(strcmp(mdlFoldRF.ClassNames, "1"));
@@ -334,7 +338,7 @@ for m = 1:nModels
     lgd.FontSize = baseFontSize - 1;
     hold(ax, "off");
 end
-title(tTrain3, "Height and weight train ROC curves across models", ...
+title(tTrain3, "Height and weight training ROC curves across models", ...
     "FontSize", titleFontSize, "FontWeight", "bold");
 
 figure("Position", [140, 140, 1550, 500], "Color", "w");
@@ -441,8 +445,9 @@ for k = 1:K
         "KernelFunction", "linear", "BoxConstraint", 1, "ClassNames", [false; true]);
     predSVC_CV(teIdx) = predict(mdlSVC, (XTe - muFold) ./ sigFold);
 
+    rng(42);
     mdlRF = TreeBagger(100, XTr, yTr, ...
-        "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
+        "Method", "classification", "NumPredictorsToSample", 1, "MinLeafSize", 5);
     [~, postRF] = predict(mdlRF, XTe);
     posIdx = find(strcmp(mdlRF.ClassNames, "1"));
     if isempty(posIdx), posIdx = 2; end
@@ -498,6 +503,7 @@ for k = 1:K
     [~, s1] = predict(mSV1, (x1Te - mu1) ./ sig1);
     sc1_SV(teIdx) = s1(:, 2);
 
+    rng(42);
     mRF1 = TreeBagger(100, x1Tr, yTr, ...
         "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
     [~, p1] = predict(mRF1, x1Te);
@@ -515,8 +521,9 @@ for k = 1:K
     [~, s2] = predict(mSV2, (x2Te - mu2) ./ sig2);
     sc2_SV(teIdx) = s2(:, 2);
 
+    rng(42);
     mRF2 = TreeBagger(100, x2Tr, yTr, ...
-        "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
+        "Method", "classification", "NumPredictorsToSample", 1, "MinLeafSize", 5);
     [~, p2] = predict(mRF2, x2Te);
     idx2 = find(strcmp(mRF2.ClassNames, "1"));
     if isempty(idx2), idx2 = 2; end

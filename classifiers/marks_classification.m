@@ -1,3 +1,7 @@
+clc
+close all
+clear
+
 %% Setup and data loading (4 exam marks)
 
 rng(42);
@@ -73,6 +77,7 @@ fprintf("Linear SVC (4 Exam Marks) -> AUC Train: %.3f | AUC CV: %.3f\n", aucTrSV
 nTreesRF = 100;
 mSqrt = max(1, round(sqrt(size(X_exams, 2))));
 
+rng(42);
 mdlRF_ex = TreeBagger(nTreesRF, X_exams, y, ...
     "Method", "classification", "NumPredictorsToSample", mSqrt, "MinLeafSize", 5);
 [~, postRF_full] = predict(mdlRF_ex, X_exams);
@@ -87,6 +92,7 @@ for k = 1:K
     teIdx = test(cvp, k);
 
     mSqrt_f = max(1, round(sqrt(size(X_exams(trIdx, :), 2))));
+    rng(42);
     mRF_f = TreeBagger(nTreesRF, X_exams(trIdx, :), y(trIdx), ...
         "Method", "classification", "NumPredictorsToSample", mSqrt_f, "MinLeafSize", 5);
     [~, pRF] = predict(mRF_f, X_exams(teIdx, :));
@@ -271,6 +277,7 @@ for s = 1:2
 
         % 3. Random Forest (m = round(sqrt(p)))
         mSqrt_f = max(1, round(sqrt(size(XTr, 2))));
+        rng(42);
         mRF_f = TreeBagger(nTreesRF, XTr, yTr, ...
             "Method", "classification", "NumPredictorsToSample", mSqrt_f, "MinLeafSize", 5);
         [~, pRF] = predict(mRF_f, XTe);

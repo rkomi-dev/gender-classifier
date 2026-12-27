@@ -219,6 +219,7 @@ for j = 1:nFeatures
     x = data.(featureNames(j));
 
     % Fit Random Forest on full dataset
+    rng(42);
     mdlFull = TreeBagger(nTreesRF, x, y, ...
         "Method", "classification", ...
         "NumPredictorsToSample", "all", ...
@@ -242,6 +243,7 @@ for j = 1:nFeatures
         trIdx = training(cvp, k);
         teIdx = test(cvp, k);
 
+        rng(42);
         mdlFold = TreeBagger(nTreesRF, x(trIdx), y(trIdx), ...
             "Method", "classification", ...
             "NumPredictorsToSample", "all", ...
@@ -326,6 +328,7 @@ end
 [rocCvAll{2,1}, rocCvAll{2,2}, ~, rocCvAll{2,3}] = perfcurve(y, scCv, true);
 
 % 3. Random Forest
+rng(42);
 mdlRF = TreeBagger(100, x, y, "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
 [~, postTr] = predict(mdlRF, x);
 posIdx = find(strcmp(mdlRF.ClassNames, "1")); if isempty(posIdx), posIdx = 2; end
@@ -334,6 +337,7 @@ posIdx = find(strcmp(mdlRF.ClassNames, "1")); if isempty(posIdx), posIdx = 2; en
 scCv = zeros(numel(y), 1);
 for k = 1:K
     trIdx = training(cvp, k); teIdx = test(cvp, k);
+    rng(42);
     m = TreeBagger(100, x(trIdx), y(trIdx), "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
     [~, postF] = predict(m, x(teIdx));
     pIdx = find(strcmp(m.ClassNames, "1")); if isempty(pIdx), pIdx = 2; end
@@ -343,7 +347,7 @@ end
 
 %% ROC on Weight_kg per Model
 
-colors = lines(nModels);
+colors = [0.00 0.45 0.74; 0.85 0.33 0.10; 0.00 0.62 0.45];
 
 % Training ROC
 figure("Position", [100, 200, 1050, 360]);
@@ -397,7 +401,7 @@ sgtitle(sprintf("Weight\\_kg - ROC curves across models (%d-Fold Stratified CV)"
 
 %% overlapped ROC on Weight_kg (Logistic Regression, Linear SVC, Random Forest)
 
-colors = lines(nModels);
+colors = [0.00 0.45 0.74; 0.85 0.33 0.10; 0.00 0.62 0.45];
 
 % overlapped ROC 5-Fold Stratified CV
 figure("Position", [150, 150, 750, 520]);
@@ -535,6 +539,7 @@ mdlSVC = fitcsvm((x - muSVC) / sigSVC, y, ...
 threshSVC = wGrid(iSVC);
 
 % Random Forest (threshold at posterior probability = 0.5)
+rng(42);
 mdlRF = TreeBagger(100, x, y, ...
     "Method", "classification", "NumPredictorsToSample", "all", "MinLeafSize", 5);
 [~, postRF] = predict(mdlRF, wGrid);
