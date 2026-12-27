@@ -109,8 +109,14 @@ h.FontSize = 13;
 %% Classes distribution
 
 fig4 = figure("Position", [100, 100, 820, 620], "Color", "w");
-bar(countcats(sexCat), "BarWidth", 0.55);
+b = bar(countcats(sexCat), "BarWidth", 0.55);
 grid on;
+
+text(b.XEndPoints, b.YEndPoints, string(b.YData), ...
+    "HorizontalAlignment", "center", "VerticalAlignment", "bottom", ...
+    "FontSize", baseFontSize + 1, "FontWeight", "bold");
+ylim([0, max(b.YData) * 1.1]);   % spazio per il numero sopra la barra
+
 xticklabels(categories(sexCat));
 xlabel("Sex", "FontSize", baseFontSize + 1, "FontWeight", "bold");
 ylabel("Number of students", "FontSize", baseFontSize + 1, "FontWeight", "bold");
@@ -205,3 +211,11 @@ end
 title(tSixFeat, "Single-feature scatter distributions by sex", ...
     "FontSize", titleFontSize, "FontWeight", "bold");
 
+%% mean and standard deviation by sex
+
+y = strcmp(string(data.Sex), "M");
+Stats = table(featureNames(:), ...
+    mean(X(~y, :))', std(X(~y, :))', ...
+    mean(X(y, :))',  std(X(y, :))', ...
+    'VariableNames', {'Feature', 'Mean_F', 'Std_F', 'Mean_M', 'Std_M'});
+disp(Stats);
